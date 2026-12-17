@@ -10,7 +10,7 @@ class DashboardController extends Controller {
             'ordersCount' => Order::count(), 'productsCount' => Product::count(), 'customersCount' => User::where('is_admin',false)->count(),
             'recentOrders' => Order::with('user')->latest()->take(10)->get(),
             'lowStock' => Product::where('stock','<',5)->take(10)->get(),
-            'salesByMonth' => Order::selectRaw('DATE_FORMAT(created_at, "%Y-%m") month, SUM(total) total')->where('payment_status','paid')->groupBy('month')->orderBy('month')->take(12)->get(),
+            'salesByMonth' => Order::where('payment_status','paid')->get()->groupBy(fn($o)=>$o->created_at->format('Y-m'))->map(fn($orders,$month)=>(object)['month'=>$month,'total'=>$orders->sum('total')])->sortKeys()->take(12)->values(),
         ]);
     }
 }
