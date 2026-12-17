@@ -1,0 +1,11 @@
+/node_modules
+/public/build
+/public/hot
+/storage/*.key
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+Homestead.yaml
+Homestead.json
+/public/storage

@@ -1,0 +1,16 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+    public function up(): void { 
+        Schema::create('addresses', function (Blueprint $t) {
+            $t->id(); $t->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $t->string('label')->default('Home'); $t->string('full_name'); $t->string('phone', 20);
+            $t->string('address_line'); $t->string('city'); $t->string('district')->nullable();
+            $t->enum('zone', ['inside_valley','outside_valley'])->default('inside_valley');
+            $t->boolean('is_default')->default(false); $t->timestamps();
+            $t->index(['user_id','is_default']);
+        }); }
+    public function down(): void { Schema::dropIfExists('addresses'); }
+};
